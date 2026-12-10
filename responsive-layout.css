@@ -1,0 +1,80 @@
+/* Shared screen geometry for the archive and its embedded reader.
+   Printed book pages keep their existing size and artwork. */
+@media screen {
+  :root { --site-gutter: clamp(20px, 6vw, 160px); }
+  html, body { width: 100%; min-width: 0; }
+  .header {
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+    padding-inline: var(--site-gutter);
+    gap: clamp(16px, 2vw, 32px);
+  }
+  .header > .brand, .header-tools { flex-shrink: 0; }
+  .header nav { min-width: 0; margin-left: auto; }
+  .header nav a { white-space: nowrap; }
+  #main { width: 100%; min-width: 0; }
+  #main > .wrap, footer#footer {
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+    padding-inline: var(--site-gutter);
+  }
+  #main > .wrap { border-inline: 0; }
+  .cover-copy > *, .page-head > *, .quiet-paths > *,
+  .history-layout > *, .research-detail > *, .workbench > * {
+    min-width: 0;
+  }
+  /* Size the live spread to both dimensions, including inside an iframe. */
+  .reader:not(.overview) { min-width: 0; }
+  .reader:not(.overview) .spread {
+    width: min(100%, calc((100dvh - 116px) * 1.408));
+    max-width: 100%;
+    flex-shrink: 1;
+  }
+  .book-module { width: 100%; min-width: 0; }
+}
+
+@media screen and (min-width: 801px) {
+  .collection-grid { max-width: none; }
+}
+@media screen and (min-width: 1600px) {
+  .collection-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media screen and (min-width: 2200px) {
+  .collection-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+
+/* Switch to the existing menu before the bilingual navigation gets crowded. */
+@media screen and (max-width: 1100px) {
+  .header nav { display: none; }
+  .header .menu-btn { display: block; }
+  .header-tools { margin-left: auto; }
+  .header nav.open {
+    display: flex;
+    position: absolute;
+    inset: 100% 0 auto;
+    margin: 0;
+    padding: 18px var(--site-gutter);
+    flex-direction: column;
+    gap: 6px;
+    background: var(--paper, #FCF8EF);
+    border-bottom: 1px solid var(--line, #D9CDBB);
+    z-index: 30;
+  }
+}
+@media screen and (min-width: 1101px) {
+  .header nav, .header nav.open {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    padding: 0;
+    border-bottom: 0;
+  }
+  .header .menu-btn { display: none; }
+}
+@media screen and (max-width: 720px) {
+  .reader:not(.overview) .spread {
+    width: min(100%, calc((100dvh - 142px) * 1.408));
+  }
+}
