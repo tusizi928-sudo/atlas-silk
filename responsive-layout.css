@@ -21,6 +21,14 @@
     padding-inline: var(--site-gutter);
   }
   #main > .wrap { border-inline: 0; }
+  /* The footer uses the same repeat as the header; extend it through the
+     shared content gutters so both strips reach the viewport edges. */
+  footer#footer .footer-pattern-divider {
+    width: calc(100% + var(--site-gutter) + var(--site-gutter));
+    margin-inline: calc(0px - var(--site-gutter));
+    height: 23px;
+    background-size: auto 23px;
+  }
   .cover-copy > *, .page-head > *, .quiet-paths > *,
   .history-layout > *, .research-detail > *, .workbench > * {
     min-width: 0;
@@ -77,4 +85,10 @@
   .reader:not(.overview) .spread {
     width: min(100%, calc((100dvh - 142px) * 1.408));
   }
+}
+@media screen and (min-width: 801px) and (max-height: 760px) {
+  footer#footer .footer-pattern-divider { height: 19px; background-size: auto 19px; }
+}
+@media screen and (max-width: 800px) {
+  footer#footer .footer-pattern-divider { height: 22px; background-size: auto 22px; }
 }
