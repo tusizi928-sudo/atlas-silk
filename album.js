@@ -17,7 +17,7 @@
   stage.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();phase=mod(phase+(e.key==='ArrowRight'?1:-1),items.length);hovered=null;draw()});
   draw();raf=requestAnimationFrame(tick);
  }
- document.addEventListener('pointermove',e=>{if(!drag||!stage)return;const delta=e.clientX-drag.x;if(Math.abs(delta)>5){drag.moved=true;hovered=null;stage.setPointerCapture?.(e.pointerId)}if(drag.moved){const {w}=size(),spacing=Math.min(172,Math.max(132,w*.15))*1.13;phase=mod(drag.phase-delta/spacing,items.length);draw()}},{passive:true});
+ document.addEventListener('pointermove',e=>{if(!drag||!stage)return;const delta=e.clientX-drag.x;if(Math.abs(delta)>5){drag.moved=true;hovered=null;stage.setPointerCapture?.(e.pointerId)}if(drag.moved){const {w}=size(),spacing=Math.min(172,Math.max(132,w*.15))*1.13*(stage.getBoundingClientRect().width/w);phase=mod(drag.phase-delta/spacing,items.length);draw()}},{passive:true});
  const up=()=>{if(drag?.moved&&stage){const node=stage;node.dataset.suppressClick='true';setTimeout(()=>delete node.dataset.suppressClick,180)}drag=null};document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
  document.addEventListener('click',e=>{if(e.target.closest?.('.concept-stage')?.dataset.suppressClick){e.preventDefault();e.stopImmediatePropagation()}},{capture:true});
  window.addEventListener('resize',()=>draw(),{passive:true});const main=document.getElementById('main');if(main)new MutationObserver(mount).observe(main,{childList:true,subtree:true});window.AtlasAlbum={mount};mount();

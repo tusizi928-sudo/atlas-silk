@@ -92,3 +92,15 @@
 @media screen and (max-width: 800px) {
   footer#footer .footer-pattern-divider { height: 22px; background-size: auto 22px; }
 }
+
+/* Keep the approved laptop homepage proportions on wider desktop displays.
+   Scale its whole layout together, including cards, type, padding and images. */
+@media screen and (min-width: 1441px) {
+  body[data-page="home"] .header,
+  body[data-page="home"] #main > .home-wrap,
+  body[data-page="home"] footer#footer {
+    --site-gutter: calc(clamp(20px, 6vw, 160px) / var(--home-scale, 1));
+    zoom: var(--home-scale, 1);
+    width: 100%;
+  }
+}
